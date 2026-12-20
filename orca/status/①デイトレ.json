@@ -1,0 +1,11 @@
+{
+  "box": "①デイトレ",
+  "owner": "analysis-bot",
+  "last_run": "2026-12-20T15:24:53+09:00",
+  "ok": true,
+  "kpi": "今月の合計R（デイトレの枠、Orcaの戦略。reports/ から）",
+  "value": null,
+  "target": 4.0,
+  "state": "not_running",
+  "note": "~/orca-trader/reports/ に今月の報告がない（場後の振り返りで `orca_trader report --write` が要る）。初期値（2026-12-20 棚卸しのとき）"
+}

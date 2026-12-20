@@ -1,0 +1,2 @@
+{"box": "③素材", "owner": "recorder-bot", "last_run": "2026-12-20T15:24:53+09:00", "ok": true, "kpi": "前夜の議論の記録があるか（1＝ある）", "value": 0.0, "target": 1.0, "state": "off_track", "note": "12/19 の夜の記録 0 件。初期値（2026-12-20 棚卸しのとき）"}
+{"box": "③素材", "owner": "recorder-bot", "last_run": "2026-12-20T19:32:34+09:00", "ok": true, "kpi": "前夜の議論の記録があるか（1＝ある）", "value": null, "target": 1.0, "state": "on_track", "note": "12/19 は取引のない夜（土曜の夜）。記録がなくても外れにしない"}

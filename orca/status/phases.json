@@ -1,0 +1,1541 @@
+{
+  "updated_at": "2026-12-20T19:32:34+09:00",
+  "trade": {
+    "name": "トレード",
+    "file": "/Users/angie/orca-setup/全体像/段階表_トレード.md",
+    "current_phase": 0,
+    "current_text": "段階0（仮想で確かめる）。12/21 の夜から 12/20 の戦略（orca_strategy_20261220.md）で動きます。",
+    "phases": [
+      {
+        "no": 0,
+        "name": "仮想で確かめる",
+        "period": "いま〜2027-04-30（推定）",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "実物の値段が20取引日分たまり、東部9:45の値段から逆算した予想の動きの大きさ（IV）の真ん中が20%以下（2027年1月下旬に分かる、推定）",
+            "id": "trade-0-1",
+            "target": "実物の値段 20取引日・IV の真ん中 20%以下",
+            "value": 1,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "100倍の枠の合図10回で、手数料込みの合計がプラス。IV の平均は20%以下",
+            "id": "trade-0-2",
+            "target": "100倍の合図 10回・手数料込みプラス",
+            "value": 0,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "デイトレの本線（R6）20回で、手数料（1往復 約0.26%）込みでプラス。最大の下げは −2.5万円以内",
+            "id": "trade-0-3",
+            "target": "本線（R6）20回・手数料込みプラス",
+            "value": 0,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "決まり破りが0回（追いかけ買い、計画にない買い増し、上限を越えた注文）。プログラムの事故（損切り・15:50の手じまいの失敗）も0件",
+            "id": "trade-0-4",
+            "target": "決まり破り・事故 0回",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 5,
+            "text": "仮想の約定値と実物の気配の差が、1回平均0.05ドル以内",
+            "id": "trade-0-5",
+            "target": "仮想と実物の差 1回平均0.05ドル以内",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "なし。仮想のあいだは上限を変えず、実口座にも切り替えません（SQQQ の許可は 12/20 に済み）"
+        ],
+        "notes": [
+          "※ 枠ごとに進みます。100倍の枠は①②④⑤、デイトレの枠は③④⑤がそろえば、その枠だけ段階1へ進みます"
+        ],
+        "id": "trade-0",
+        "current": true,
+        "works": [
+          {
+            "kind": "定時ジョブ",
+            "name": "場前の準備（毎晩20:40）",
+            "place": "automation 4c0aa3fc",
+            "owner": "analysis-bot",
+            "conditions": [
+              2,
+              3,
+              5
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "場中の見張り（15分ごと）",
+            "place": "automation 6b8b6d64",
+            "owner": "analysis-bot",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "場前の議論 司会（毎晩21:00）",
+            "place": "automation 42fbc55b",
+            "owner": "plan-check",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "場中の議論 司会（東部11:00）",
+            "place": "automation 713aa167",
+            "owner": "plan-check",
+            "conditions": [
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "場中の議論 司会（東部13:30）",
+            "place": "automation 91b1c693",
+            "owner": "plan-check",
+            "conditions": [
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "場後の振り返り 司会（東部16:10）",
+            "place": "automation 9055df6b",
+            "owner": "plan-check",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "ニュートン 強気の振り返り（土曜9:30）",
+            "place": "automation 6ef4c33c",
+            "owner": "newton-bot",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "稲盛 月の振り返り（最終日曜10:00）",
+            "place": "automation 708d8f73",
+            "owner": "inamori-bot",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "目標の追跡（毎晩19:30）",
+            "place": "automation fdce05fa",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "分析係（材料・見張り・実物の値段の保存・IV の点検）",
+            "place": "~/.orca/bots/analysis-bot/SOUL.md",
+            "owner": "analysis-bot",
+            "conditions": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "司会・編集長・追跡・⑨の記録",
+            "place": "~/.orca/bots/plan-check-2/SOUL.md",
+            "owner": "plan-check",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "毛選（議論・主要矛盾・メニュー案の材料）",
+            "place": "~/.orca/bots/maosen-strategy-bot/SOUL.md",
+            "owner": "maosen-strategy-bot",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "バフェット（議論の席）",
+            "place": "~/.orca/bots/buffett-bot/SOUL.md",
+            "owner": "buffett-bot",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "マンガー（議論の席）",
+            "place": "~/.orca/bots/munger-bot/SOUL.md",
+            "owner": "munger-bot",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "ニュートン（議論の席）",
+            "place": "~/.orca/bots/newton-bot/SOUL.md",
+            "owner": "newton-bot",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "稲盛（議論の席）",
+            "place": "~/.orca/bots/inamori-bot/SOUL.md",
+            "owner": "inamori-bot",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "金曜ゲスト（議論の席）",
+            "place": "~/.orca/bots/guest-bot/SOUL.md",
+            "owner": "guest-bot",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "①デイトレ",
+            "place": "~/orca-setup/status/①デイトレ.json",
+            "owner": "analysis-bot",
+            "conditions": [
+              3
+            ],
+            "progress": "止まっている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "②100倍オプション",
+            "place": "~/orca-setup/status/②100倍オプション.json",
+            "owner": "analysis-bot",
+            "conditions": [
+              2
+            ],
+            "progress": "止まっている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑪目標の追跡",
+            "place": "~/orca-setup/status/⑪目標の追跡.json",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "段階と紐づけの要約",
+            "place": "~/orca-setup/status/phases.json",
+            "owner": "plan-check",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "一日の流れ",
+            "place": "手順書.md 1",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "①デイトレ・②100倍オプション",
+            "place": "手順書.md 4、手順書_①②売買.md",
+            "owner": "analysis-bot",
+            "conditions": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑪目標の追跡",
+            "place": "手順書.md 4、手順書_⑪追跡と⑨⑩.md",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          }
+        ],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 5
+        }
+      },
+      {
+        "no": 1,
+        "name": "小さく実弾",
+        "period": "段階0を抜けてから3か月（2027年5〜7月、推定）。100倍の枠は合図10回がたまるまで延ばす（合図は月2〜3回）",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "実口座で、100倍の枠は合図10回、デイトレの本線は20回。それぞれ手数料込みでプラス",
+            "id": "trade-1-1",
+            "target": "実口座で 100倍10回・本線20回、手数料込みプラス",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "実口座と仮想の成績の差（滑りと手数料）が、1回あたり0.2R以内（推定）",
+            "id": "trade-1-2",
+            "target": "実口座と仮想の差 1回0.2R以内（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "月の損の上限（枠ごとに7.5万円）に届いた月が0回。決まり破りも0回",
+            "id": "trade-1-3",
+            "target": "月の損の上限に届いた月 0回・決まり破り 0回",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "合図のうち、実際に売買できた割合が90%以上",
+            "id": "trade-1-4",
+            "target": "合図のうち売買できた割合 90%以上",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "実口座への切り替え",
+          "切り替える前に、実口座の盈亏（金額・損益）を発信でどう扱うかを、本人に選択式で聞く。それまで実口座の金額・損益は出さない（書き方の決まり8）",
+          "実口座の注文を誰が出すかを決める。合図は東部10:15（日本0:15）、手じまいは15:50（日本5:50）なので、本人が手で出すと寝ている時間にかかる（割れた点2）"
+        ],
+        "notes": [],
+        "id": "trade-1",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 2,
+        "name": "勝った枠だけ増やす",
+        "period": "段階1を抜けてから2027年12月まで（推定）",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "1段ごとに、100倍の枠は合図10回、デイトレの枠は20回で、手数料込みプラス。そろったら次の段へ",
+            "id": "trade-2-1",
+            "target": "1段ごとに 100倍10回・本線20回で手数料込みプラス",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "元手が50万円から500万円（10倍）になる（推定。月平均 +21%のペースが要る）",
+            "id": "trade-2-2",
+            "target": "元手 10倍（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "最大の下げが −30%以内（推定）",
+            "id": "trade-2-3",
+            "target": "最大の下げ −30%以内（推定）",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "上限の変更（手順書を本人が実行する）",
+          "利益の一部を安全な資産へ移すかどうか"
+        ],
+        "notes": [],
+        "id": "trade-2",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 3
+        }
+      },
+      {
+        "no": 3,
+        "name": "2028年の判定と元手",
+        "period": "2028年1〜12月（推定）。段階2の②（500万円）を満たしてから",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "段階表の最後の段階です。毎年の判定として、税引後で年の目標に対するペースと、年の最大の下げ −20%以内（推定）を見ます",
+            "id": "trade-3-1",
+            "target": "税引後で年の目標のペース・年の下げ −20%以内（推定）",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "元手を足すかどうか（投資だけで年5,000万円には約2.1億円が要る、推定）",
+          "年ごとの上限と配分の見直し",
+          "納税資金を分けて確保する"
+        ],
+        "notes": [],
+        "id": "trade-3",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 1
+        }
+      }
+    ]
+  },
+  "content": {
+    "name": "発信",
+    "file": "/Users/angie/orca-setup/全体像/段階表_発信.md",
+    "current_phase": 0,
+    "current_text": "段階0（公開0本。需要から作る流れは 12/21 が初回）",
+    "phases": [
+      {
+        "no": 0,
+        "name": "公開を始めて、コメントの付く型を見つける",
+        "period": "2026-12-21〜2027-01-31（約6週）",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "4週続けて週5本以上公開し、累計20本以上【⑧自動＋本人の公開記録】。週5本は、本人の確認が1日5分で済み、今の流れで回る量（write の検証）。",
+            "id": "content-0-1",
+            "target": "4週続けて週5本以上・累計20本",
+            "value": 0,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "コメントが1件以上付いた投稿が30%以上【⑧自動＋日曜スクショ】（推定）。",
+            "id": "content-0-2",
+            "target": "コメント付きの投稿 30%以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "コメントの付いた型を1つ以上見つける（bunseki の taste 点検、議論の回／模拟盘の盈亏战报の回／裏側の回のどれか）。",
+            "id": "content-0-3",
+            "target": "コメントの付く型 1つ以上",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "公開（⑦）→ 数字回収（⑧）→ 週の振り返り（⑪）が、4週続けて欠けずに回る。",
+            "id": "content-0-4",
+            "target": "⑦→⑧→⑪ が4週続けて欠けずに回る",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "8アカウントのプロフィール、毎朝の公開の「はい」と投稿、日曜16:30のスクショ。",
+          "(1) WorkBuddy の CLI へのサインイン　(2) アプリの定时任务の設定"
+        ],
+        "notes": [
+          "WorkBuddy 接続：中国語マーケティングの席は WorkBuddy（Tencent、この Mac mini、作業フォルダ ~/WorkBuddy/中文营销/、結果は 出力/YYYY-MM-DD_*.md）。つながれば Orca のジョブから ~/WorkBuddy/中文营销/ask.sh で呼べる。④の中国語の持ち主の書き替えは相談部屋で決める。"
+        ],
+        "id": "content-0",
+        "current": true,
+        "works": [
+          {
+            "kind": "定時ジョブ",
+            "name": "記録係 朝の下書き（毎朝6:30）",
+            "place": "automation defd1a31",
+            "owner": "recorder-bot",
+            "conditions": [
+              1,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "数字回収（毎朝6:20）",
+            "place": "automation ce084acb",
+            "owner": "bunseki",
+            "conditions": [
+              2,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "需要メモと提案 日本語・英語（毎朝6:40）",
+            "place": "automation 5e63241a",
+            "owner": "marketing-bot",
+            "conditions": [
+              2,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "需要メモと提案 中国語（毎朝6:40）",
+            "place": "automation 68214c7f",
+            "owner": "zh-marketing-bot",
+            "conditions": [
+              2,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "朝の下書き 日本語（毎朝7:30）",
+            "place": "automation 7d9ea30a",
+            "owner": "marketing-bot",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "朝の下書き 中国語と英語（毎朝7:30）",
+            "place": "automation 7b319d8e",
+            "owner": "write",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "需要の判定 英語（毎朝8:30）",
+            "place": "automation 2d2da532",
+            "owner": "marketing-bot",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "需要の判定 中国語（毎朝8:30）",
+            "place": "automation 20b49c5d",
+            "owner": "zh-marketing-bot",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "編集長 需要の判定と提案の採否（毎朝9:00）",
+            "place": "automation 384328fc",
+            "owner": "plan-check",
+            "conditions": [
+              1,
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "スクショの数字の読み取り（日曜16:30）",
+            "place": "automation df9cf6bb",
+            "owner": "bunseki",
+            "conditions": [
+              2,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "編集長 週の振り返り（日曜17:00）",
+            "place": "automation d83d4594",
+            "owner": "plan-check",
+            "conditions": [
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "目標の追跡（毎晩19:30）",
+            "place": "automation fdce05fa",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "毛選 週の初めの主要矛盾（月曜7:00）",
+            "place": "automation f2aa4e28",
+            "owner": "maosen-strategy-bot",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "司会・編集長・追跡・⑨の記録",
+            "place": "~/.orca/bots/plan-check-2/SOUL.md",
+            "owner": "plan-check",
+            "conditions": [
+              1,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "記録係",
+            "place": "~/.orca/bots/recorder-bot/SOUL.md",
+            "owner": "recorder-bot",
+            "conditions": [
+              1,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "日英の需要メモ・判定・日本語の下書き・事業の文案",
+            "place": "~/.orca/bots/marketing-bot/SOUL.md",
+            "owner": "marketing-bot",
+            "conditions": [
+              1,
+              2,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "中国語の需要メモと判定（WorkBuddy の出力を運ぶ）",
+            "place": "~/.orca/bots/zh-marketing-bot/SOUL.md",
+            "owner": "zh-marketing-bot",
+            "conditions": [
+              2,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "英語・中国語の下書き、事業の文案と事例",
+            "place": "~/.orca/bots/writing/SOUL.md",
+            "owner": "write",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "画像・動画",
+            "place": "~/.orca/bots/video-2/SOUL.md",
+            "owner": "video",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "数字回収・taste・相場の調べ",
+            "place": "~/.orca/bots/bunseki/SOUL.md",
+            "owner": "bunseki",
+            "conditions": [
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "③素材",
+            "place": "~/orca-setup/status/③素材.json",
+            "owner": "recorder-bot",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "④需要メモ",
+            "place": "~/orca-setup/status/④需要メモ.json",
+            "owner": "marketing-bot",
+            "conditions": [
+              2,
+              3
+            ],
+            "progress": "止まっている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑤テキスト",
+            "place": "~/orca-setup/status/⑤テキスト.json",
+            "owner": "write",
+            "conditions": [
+              1
+            ],
+            "progress": "止まっている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑥画像・動画",
+            "place": "~/orca-setup/status/⑥画像・動画.json",
+            "owner": "video",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑦投稿",
+            "place": "~/orca-setup/status/⑦投稿.json",
+            "owner": "angie",
+            "conditions": [
+              1,
+              4
+            ],
+            "progress": "止まっている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑧数字回収",
+            "place": "~/orca-setup/status/⑧数字回収.json",
+            "owner": "bunseki",
+            "conditions": [
+              2,
+              4
+            ],
+            "progress": "止まっている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑪目標の追跡",
+            "place": "~/orca-setup/status/⑪目標の追跡.json",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "段階と紐づけの要約",
+            "place": "~/orca-setup/status/phases.json",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "一日の流れ",
+            "place": "手順書.md 1",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "1本を最初から作る",
+            "place": "手順書.md 3",
+            "owner": "write",
+            "conditions": [
+              1,
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "③素材",
+            "place": "手順書.md 4、手順書_③素材.md",
+            "owner": "recorder-bot",
+            "conditions": [
+              1,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "④需要メモと判定",
+            "place": "手順書.md 4、手順書_④需要メモと判定.md",
+            "owner": "marketing-bot",
+            "conditions": [
+              2,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑤書く",
+            "place": "手順書.md 4、手順書_⑤書く.md",
+            "owner": "write",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑤人らしさチェッカー",
+            "place": "手順書_⑤人らしさチェッカー.md",
+            "owner": "write",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑥画像・動画",
+            "place": "手順書.md 4、手順書_⑥画像・動画.md",
+            "owner": "video",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑦投稿・⑧数字回収",
+            "place": "手順書.md 4、手順書_⑦⑧投稿と数字回収.md",
+            "owner": "bunseki",
+            "conditions": [
+              1,
+              2,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑪目標の追跡",
+            "place": "手順書.md 4、手順書_⑪追跡と⑨⑩.md",
+            "owner": "plan-check",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "本人の番",
+            "name": "WorkBuddy の CLI へのサインイン",
+            "place": "段階表_発信.md 段階0",
+            "owner": "angie",
+            "conditions": [],
+            "progress": "まだ"
+          },
+          {
+            "kind": "本人の番",
+            "name": "WorkBuddy のアプリの定时任务の設定",
+            "place": "段階表_発信.md 段階0",
+            "owner": "angie",
+            "conditions": [],
+            "progress": "まだ"
+          }
+        ],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 1,
+        "name": "根拠地を決める",
+        "period": "2027-02-01〜2027-04-30",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "どれか1つの場でフォロワー1,000以上【日曜スクショ／本人申告】（推定。蒲公英の目安と YouTube の広告の条件に合わせた）。",
+            "id": "content-1-1",
+            "target": "どれか1つの場でフォロワー 1,000以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "その場の投稿あたりの保存とコメントが、ほかの場の平均の2倍以上【⑧自動＋日曜スクショ】（推定）。",
+            "id": "content-1-2",
+            "target": "その場の保存とコメントが、ほかの場の平均の2倍以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "週のコメントが合計20件以上の週が、4週続く（推定）。",
+            "id": "content-1-3",
+            "target": "週のコメント合計20件以上が4週続く（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "Bilibili のオリジナル動画が累計6本以上で、自定义充电を開ける（開けるだけなら公式の条件は1本以上）。",
+            "id": "content-1-4",
+            "target": "Bilibili のオリジナル動画 累計6本以上",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "Bilibili の実名認証と充电の規約への同意",
+          "note・Bilibili・YouTube・Reddit の公開を始める「はい」",
+          "動画の声の選び方（下の割れた点の3）"
+        ],
+        "notes": [],
+        "id": "content-1",
+        "current": false,
+        "works": [
+          {
+            "kind": "Botの担当",
+            "name": "画像・動画",
+            "place": "~/.orca/bots/video-2/SOUL.md",
+            "owner": "video",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "⑥画像・動画",
+            "place": "~/orca-setup/status/⑥画像・動画.json",
+            "owner": "video",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑥画像・動画",
+            "place": "手順書.md 4、手順書_⑥画像・動画.md",
+            "owner": "video",
+            "conditions": [
+              4
+            ],
+            "progress": "動いている"
+          }
+        ],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 2,
+        "name": "受け皿を開いて、最初の収益を得る",
+        "period": "2027-05-01〜2027-09-30",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "note の有料（記事かメンバーシップ）か Bilibili 充电で、最初の支払い1件【本人申告】。",
+            "id": "content-2-1",
+            "target": "note の有料か Bilibili 充电の最初の支払い 1件",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "全部の場の合計フォロワー1万以上【日曜スクショ／本人申告】（推定。Bilibili 花火の入り口が1万、公式）。",
+            "id": "content-2-2",
+            "target": "全部の場の合計フォロワー 1万以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "発信の直接の収益が月10万円以上を、2か月続ける【本人申告】（推定）。",
+            "id": "content-2-3",
+            "target": "直接の収益 月10万円以上を2か月（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "発信から来た相談の問い合わせが月2件以上【本人申告】（推定）。",
+            "id": "content-2-4",
+            "target": "発信から来た相談の問い合わせ 月2件以上（推定）",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "note の有料設定と振込口座",
+          "YouTube の収益化の申し込み",
+          "Bilibili の出金設定（海外口座なら21%）",
+          "非金融の案件を受けるかどうか"
+        ],
+        "notes": [],
+        "id": "content-2",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 3,
+        "name": "年500万円の速さに乗せる",
+        "period": "2027-10-01〜2028-12-31",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "2027年末に、発信の直接の収益が月15〜25万円の速さ【本人申告】（推定）。",
+            "id": "content-3-1",
+            "target": "2027年末に直接の収益 月15〜25万円の速さ（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "2028年中に、note の継続会員160〜200人【本人申告】。投資系メンバーシップの会員数の中央値が約160人（bunseki が出典で確認）。",
+            "id": "content-3-2",
+            "target": "note の継続会員 160〜200人",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "2028年中に、直接の収益が月42万円（年500万円の速さ）を3か月続ける【本人申告】（推定）。",
+            "id": "content-3-3",
+            "target": "直接の収益 月42万円を3か月（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "発信から来た相談の問い合わせが月5件以上【本人申告】（推定）。",
+            "id": "content-3-4",
+            "target": "発信から来た相談の問い合わせ 月5件以上（推定）",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "実口座の盈亏を発信でどう扱うかの選択（実口座に切り替える前。本人の決まり8）",
+          "予約ツール・外注・有料の声の契約",
+          "2028年の配分の見直しの承認"
+        ],
+        "notes": [],
+        "id": "content-3",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      }
+    ]
+  },
+  "business": {
+    "name": "事業",
+    "file": "/Users/angie/orca-setup/全体像/段階表_事業.md",
+    "current_phase": 0,
+    "current_text": "段階0。会社の副業規定の確認は済んでいる（2026-12-20 本人の確認）。ほかの条件はまだ手を付けていない。",
+    "phases": [
+      {
+        "no": 0,
+        "name": "売る物を決めて、窓口を開く",
+        "period": "2026-12-21〜2027-02-28",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "会社の副業規定を確かめる（済、2026-12-20）。",
+            "id": "business-0-1",
+            "target": "会社の副業規定を確かめる",
+            "value": null,
+            "done": true
+          },
+          {
+            "no": 2,
+            "text": "相談のメニューを1枚決める（対象、成果、期間、値段）。相場は bunseki が公開情報で調べた目安で、壁打ちの顧問が月5〜15万円、伴走が月20〜50万円（二次情報、推定）。",
+            "id": "business-0-2",
+            "target": "相談のメニュー 1枚",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "会社の中の情報を含まない事例を2件まとめる（自分の AI の使い方と自動化から）。",
+            "id": "business-0-3",
+            "target": "会社の情報を含まない事例 2件",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "窓口を1か所開く（note の固定記事か、プロフィールの1行と問い合わせの方法）。",
+            "id": "business-0-4",
+            "target": "窓口 1か所",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "規定の中身の確認（届け出が要るか、競業の範囲）",
+          "メニューと値段を決める",
+          "窓口を開く"
+        ],
+        "notes": [],
+        "id": "business-0",
+        "current": true,
+        "works": [
+          {
+            "kind": "定時ジョブ",
+            "name": "目標の追跡（毎晩19:30）",
+            "place": "automation fdce05fa",
+            "owner": "plan-check",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "定時ジョブ",
+            "name": "毛選 週の初めの主要矛盾（月曜7:00）",
+            "place": "automation f2aa4e28",
+            "owner": "maosen-strategy-bot",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "司会・編集長・追跡・⑨の記録",
+            "place": "~/.orca/bots/plan-check-2/SOUL.md",
+            "owner": "plan-check",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "日英の需要メモ・判定・日本語の下書き・事業の文案",
+            "place": "~/.orca/bots/marketing-bot/SOUL.md",
+            "owner": "marketing-bot",
+            "conditions": [
+              2,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "英語・中国語の下書き、事業の文案と事例",
+            "place": "~/.orca/bots/writing/SOUL.md",
+            "owner": "write",
+            "conditions": [
+              2,
+              3
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "数字回収・taste・相場の調べ",
+            "place": "~/.orca/bots/bunseki/SOUL.md",
+            "owner": "bunseki",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "Botの担当",
+            "name": "毛選（議論・主要矛盾・メニュー案の材料）",
+            "place": "~/.orca/bots/maosen-strategy-bot/SOUL.md",
+            "owner": "maosen-strategy-bot",
+            "conditions": [
+              2
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "状態ファイル",
+            "name": "段階と紐づけの要約",
+            "place": "~/orca-setup/status/phases.json",
+            "owner": "plan-check",
+            "conditions": [
+              1
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "手順書の工程",
+            "name": "⑨事業・⑩積立",
+            "place": "手順書.md 4、手順書_⑪追跡と⑨⑩.md",
+            "owner": "angie",
+            "conditions": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "progress": "動いている"
+          },
+          {
+            "kind": "本人の番",
+            "name": "会社の副業規定を確かめる",
+            "place": "段階表_事業.md 段階0",
+            "owner": "angie",
+            "conditions": [
+              1
+            ],
+            "progress": "済"
+          }
+        ],
+        "progress": {
+          "conditions_done": 1,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 1,
+        "name": "最初の売上",
+        "period": "2027-03-01〜2027-06-30",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "問い合わせが累計5件以上【本人申告】（推定）。",
+            "id": "business-1-1",
+            "target": "問い合わせ 累計5件以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "お金をもらう案件が1件以上【本人申告】。",
+            "id": "business-1-2",
+            "target": "お金をもらう案件 1件以上",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "会社と客の機密を外した提供の事例を1件作る。",
+            "id": "business-1-3",
+            "target": "機密を外した提供の事例 1件",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "本人の時間が週5〜8時間に収まる提供の型を1つ作る（推定）。",
+            "id": "business-1-4",
+            "target": "本人の時間が週5〜8時間に収まる提供の型 1つ（推定）",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "問い合わせへの返事、商談、契約、提供、請求、数字を plan-check に伝えること。"
+        ],
+        "notes": [],
+        "id": "business-1",
+        "current": false,
+        "works": [
+          {
+            "kind": "状態ファイル",
+            "name": "⑨個人ブランド事業",
+            "place": "~/orca-setup/status/⑨個人ブランド事業.json",
+            "owner": "angie",
+            "conditions": [
+              1,
+              2
+            ],
+            "progress": "止まっている"
+          }
+        ],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 2,
+        "name": "続く売上を積む",
+        "period": "2027-07-01〜2027-12-31",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "月額の顧問が3社以上【本人申告】（推定）。",
+            "id": "business-2-1",
+            "target": "月額の顧問 3社以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "事業の売上が月80〜125万円を3か月続ける（年1,000〜1,500万円の速さ）【本人申告】（推定）。",
+            "id": "business-2-2",
+            "target": "売上 月80〜125万円を3か月（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "発信か紹介から来た問い合わせが月3件以上【本人申告】（推定）。",
+            "id": "business-2-3",
+            "target": "発信か紹介からの問い合わせ 月3件以上（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 4,
+            "text": "2028年に独立できるかの試算を終える。",
+            "id": "business-2-4",
+            "target": "2028年に独立できるかの試算を終える",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "値上げ、契約の更新、開業届や法人化、税務。"
+        ],
+        "notes": [],
+        "id": "business-2",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 4
+        }
+      },
+      {
+        "no": 3,
+        "name": "2028年の柱にする",
+        "period": "2028-01-01〜2028-12-31",
+        "conditions": [
+          {
+            "no": 1,
+            "text": "事業で年2,500万円（月約210万円）【本人申告】（推定。トレードが段階0のままなら年3,000万円以上）。",
+            "id": "business-3-1",
+            "target": "事業で年2,500万円（推定）",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 2,
+            "text": "1社が売上の50%を超えない。",
+            "id": "business-3-2",
+            "target": "1社が売上の50%を超えない",
+            "value": null,
+            "done": false
+          },
+          {
+            "no": 3,
+            "text": "発信から来た新しい問い合わせが月5件以上【本人申告】（推定）。",
+            "id": "business-3-3",
+            "target": "発信から来た新しい問い合わせ 月5件以上（推定）",
+            "value": null,
+            "done": false
+          }
+        ],
+        "owner_turns": [
+          "独立の時期、法人の運営、外注、大きな契約。"
+        ],
+        "notes": [],
+        "id": "business-3",
+        "current": false,
+        "works": [],
+        "progress": {
+          "conditions_done": 0,
+          "conditions_total": 3
+        }
+      }
+    ]
+  },
+  "link_counts": {
+    "定時ジョブ": {
+      "linked": 21,
+      "unlinked": 8
+    },
+    "Botの担当": {
+      "linked": 14,
+      "unlinked": 5
+    },
+    "状態ファイル": {
+      "linked": 11,
+      "unlinked": 1
+    },
+    "手順書の工程": {
+      "linked": 11,
+      "unlinked": 0
+    },
+    "本人の番": {
+      "linked": 3,
+      "unlinked": 0
+    },
+    "Notion": {
+      "linked": 0,
+      "unlinked": 1
+    }
+  },
+  "unlinked": [
+    {
+      "kind": "定時ジョブ",
+      "name": "neta 朝の困りごと集め",
+      "place": "automation 9e3634c6"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "毛選 今夜の主要矛盾（21:20）",
+      "place": "automation c4e2e479"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "バフェット 数字と安全域（21:30）",
+      "place": "automation 886e4d9a"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "ニュートン まだ上がる理由（21:35）",
+      "place": "automation f7145af8"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "マンガー 逆から反論（21:40）",
+      "place": "automation 81cbf4bc"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "稲盛 動機と節度（21:45）",
+      "place": "automation d7ebdd2d"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "金曜ゲスト 見落とした角度（金曜21:48）",
+      "place": "automation 92a016b6"
+    },
+    {
+      "kind": "定時ジョブ",
+      "name": "段階表：部屋の結果を確かめて紐づけへ（1回）",
+      "place": "automation cc4e739d"
+    },
+    {
+      "kind": "Botの担当",
+      "name": "ネタ集め",
+      "place": "~/.orca/bots/neta-2/SOUL.md"
+    },
+    {
+      "kind": "Botの担当",
+      "name": "古い控え（neta）",
+      "place": "~/.orca/bots/neta/SOUL.md"
+    },
+    {
+      "kind": "Botの担当",
+      "name": "古い控え（write）",
+      "place": "~/.orca/bots/write/SOUL.md"
+    },
+    {
+      "kind": "Botの担当",
+      "name": "古い控え（video）",
+      "place": "~/.orca/bots/video/SOUL.md"
+    },
+    {
+      "kind": "Botの担当",
+      "name": "古い控え（plan-check）",
+      "place": "~/.orca/bots/plan-check/SOUL.md"
+    },
+    {
+      "kind": "状態ファイル",
+      "name": "⑩投資信託積立",
+      "place": "~/orca-setup/status/⑩投資信託積立.json"
+    },
+    {
+      "kind": "Notion",
+      "name": "Notion のタスク",
+      "place": "Notion"
+    }
+  ]
+}

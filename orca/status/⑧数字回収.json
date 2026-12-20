@@ -1,0 +1,11 @@
+{
+  "box": "⑧数字回収",
+  "owner": "bunseki",
+  "last_run": "2026-12-20T19:14:41+09:00",
+  "ok": true,
+  "kpi": "数字が取れた投稿の数 ÷ 取れる見込みの投稿の数",
+  "value": null,
+  "target": 1.0,
+  "state": "not_running",
+  "note": "数字が取れる投稿・画像がまだない。公開ページ：note 投稿なし、bilibili 投稿なし、x 投稿なし、youtube 投稿なし、reddit 投稿なし、xiaohongshu 投稿なし、zenn 投稿なし。スクショ 2026-12-20：x 画像なし、xiaohongshu 画像なし、reddit 画像なし、youtube 画像なし"
+}

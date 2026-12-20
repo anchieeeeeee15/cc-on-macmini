@@ -1,0 +1,2 @@
+{"box": "④需要メモ", "owner": "marketing-bot", "last_run": "2026-12-20T15:24:53+09:00", "ok": true, "kpi": "今日の需要メモの数（日英と中国語）", "value": 0.0, "target": 2.0, "state": "off_track", "note": "出た席：なし。初期値（2026-12-20 棚卸しのとき）"}
+{"box": "④需要メモ", "owner": "marketing-bot", "last_run": "2026-12-20T15:25:00+09:00", "ok": true, "kpi": "今日の需要メモの数（日英と中国語）", "value": 0.0, "target": 2.0, "state": "not_running", "note": "出た席：なし。需要から作る流れの初回は 12/21 6:40"}

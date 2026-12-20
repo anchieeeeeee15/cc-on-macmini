@@ -1,0 +1,11 @@
+{
+  "box": "⑤テキスト",
+  "owner": "write",
+  "last_run": "2026-12-20T15:25:00+09:00",
+  "ok": true,
+  "kpi": "今日の下書きの本数（drafts/show/今日/）。平日2、土日1",
+  "value": 0.0,
+  "target": 1.0,
+  "state": "not_running",
+  "note": "drafts/show/2026-12-20/ の .md。需要から作る流れの初回は 12/21 7:30"
+}

@@ -1,0 +1,11 @@
+{
+  "box": "⑦投稿",
+  "owner": "angie",
+  "last_run": "2026-12-20T15:24:54+09:00",
+  "ok": true,
+  "kpi": "直近7日に公開した本数（collect/targets.json に足した URL）",
+  "value": 0.0,
+  "target": 17.0,
+  "state": "not_running",
+  "note": "直近7日に targets.json に足した投稿。投稿は本人の「はい」待ち。初期値（2026-12-20 棚卸しのとき）"
+}
