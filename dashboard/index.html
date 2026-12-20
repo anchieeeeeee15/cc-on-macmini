@@ -1,0 +1,741 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.kz{--k-key:#121212;--k-run:#12a4c2;--k-lime:#d4f25a;--k-cyan:#12a4c2;--k-off:#f0661c;--k-idle:#e0a100;--p-run:#c3ecf5;--p-off:#ffd5bd;--p-idle:#fbe5a0;--p-hers:#e1d8ff;--p-none:color-mix(in srgb,var(--color-fg) 9%,var(--color-bg));--k-none:color-mix(in srgb,var(--color-fg) 38%,transparent);--k-hers:#8a72f0;--k-up:#e5484d;--k-down:#1f9d63;--k-ink:var(--color-fg);--k-soft:color-mix(in srgb,var(--color-fg) 6%,var(--color-bg));
+font-family:var(--font-anthropic-sans),"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--color-fg);display:flex;flex-direction:column;gap:32px;font-feature-settings:"palt"}
+.kz *{box-sizing:border-box}
+.kz-num,.kz .tnum{font-variant-numeric:tabular-nums}
+
+/* hero */
+.kz-hero{container-type:inline-size;border-radius:20px;padding:20px clamp(16px,2.4vw,28px) 22px;background:#ffc9df;color:#121212}
+.kz-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(18,18,18,.6)}
+.kz-meta b{color:#121212;font-weight:700;font-size:15px}
+.kz-now{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;margin-top:14px}
+@container (max-width:820px){.kz-now{grid-template-columns:minmax(0,1fr)}.kz-seg,.kz-ph p{grid-column:1/-1}.kz-seg{padding:10px}}
+.kz-pane{background:#fff;border-radius:16px;padding:18px 20px 20px;min-width:0}
+.kz-pane h2{margin:0;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kz-pane h2 span{font-size:11.5px;font-weight:400;color:rgba(18,18,18,.5)}
+.kz-big{margin:12px 0 0;font-size:clamp(40px,4.4vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kz-big small{font-size:12px;letter-spacing:0;font-weight:400;color:rgba(18,18,18,.55);line-height:1.4}
+.kz-big small b{display:block;color:var(--k-off);font-weight:600}
+.kz-cover{margin-top:18px}
+.kz-cover-top{display:flex;justify-content:space-between;font-size:11px;color:rgba(18,18,18,.5);margin-bottom:6px}
+.kz-ticks{position:relative;height:26px;display:flex;align-items:center;gap:3px}
+.kz-ticks .fill{flex:none;height:22px;border-radius:7px;background:var(--k-lime);display:grid;place-items:center end;padding-right:6px;font-size:11px;font-weight:600;min-width:0}
+.kz-ticks .mk{flex:none;width:3px;height:30px;border-radius:2px;background:#121212}
+.kz-ticks .tk{flex:1;height:22px;border-radius:2px;background:rgba(18,18,18,.12);min-width:2px}
+.kz-cover-cap{margin-top:12px;border-radius:999px;background:rgba(18,18,18,.05);padding:7px 14px;font-size:12px;color:rgba(18,18,18,.75)}
+.kz-costs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none;padding:0}
+.kz-costs li{font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(18,18,18,.05);white-space:nowrap}
+.kz-costs li b{font-weight:600;margin-left:4px}
+.kz-costs li.q{background:var(--p-idle)}
+.kz-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kz-days div{border-radius:14px;background:rgba(255,255,255,.6);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kz-days span{font-size:11px;color:rgba(18,18,18,.55)}
+.kz-days b{font-size:22px;font-weight:300}
+.kz-days .nx{background:var(--k-lime)}
+.kz-days .nx em{font-style:normal;font-size:13px;font-weight:600;line-height:1.4}
+.kz-ph{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+.kz-ph>li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.kz-ph .no{width:24px;height:24px;border-radius:50%;background:rgba(18,18,18,.06);display:grid;place-items:center;font-size:12px;font-weight:600;margin-top:2px}
+.kz-ph .nm{font-size:14px;font-weight:700}
+.kz-ph .amt{font-size:22px;font-weight:300;white-space:nowrap;line-height:1.1}
+.kz-ph .amt small{font-size:11px;color:rgba(18,18,18,.5);margin-left:3px}
+.kz-seg{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px;padding:12px 14px 14px;border-radius:14px;background:rgba(18,18,18,.035)}
+.kz-seg div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.kz-seg span{font-size:11px;color:rgba(18,18,18,.45);text-align:center;line-height:1.3}
+.kz-seg i{width:4px;height:4px;border-radius:50%;background:rgba(18,18,18,.25)}
+.kz-seg u{display:block;width:100%;height:7px;border-radius:4px;background:linear-gradient(90deg,#121212 var(--f,0%),rgba(18,18,18,.12) var(--f,0%))}
+.kz-seg .done span,.kz-seg .cur span{color:#121212}
+.kz-seg .done i,.kz-seg .cur i{background:#121212}
+.kz-seg .done u{--f:100%}
+.kz-seg .cur span{font-weight:700}
+.kz-ph p{grid-column:2/-1;margin:4px 0 0;font-size:12px;line-height:1.55;color:rgba(18,18,18,.65)}
+.kz-ph p.nx{margin-top:2px;color:#121212;font-weight:600}
+.kz-ph .dn{color:var(--k-down);white-space:nowrap}
+.kz-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+@container (max-width:720px){.kz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kz-stat:first-child{grid-column:1/-1}.kz-days{grid-template-columns:repeat(2,minmax(0,1fr))}.kz-days .nx{grid-column:1/-1}}
+.kz-stat{padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;gap:8px;min-width:0}
+.kz-stat span{font-size:11px;font-weight:600;align-self:flex-start;padding:2px 8px;border-radius:999px;background:#fff;color:#121212}
+.kz-stat.s-running span{background:var(--p-run)}
+.kz-stat.s-off_track span{background:var(--p-off)}
+.kz-stat.s-not_running span{background:var(--p-idle)}
+.kz-stat.s-hers span{background:var(--p-hers)}
+.kz-stat b{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.kz-hint{margin:12px 2px 0;font-size:12.5px;color:var(--color-fg-muted)}
+
+
+/* legend */
+.kz-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--color-fg-muted);align-items:center}
+.kz-legend span{display:inline-flex;align-items:center;gap:6px}
+.kz-flowkey{display:inline-block;width:28px;height:.5px;background:repeating-linear-gradient(90deg,var(--k-run) 0 2px,transparent 2px 4px)}
+.kz-backkey{display:inline-block;width:28px;height:.5px;background:repeating-linear-gradient(90deg,var(--color-fg-muted) 0 2px,transparent 2px 4px)}
+
+/* map */
+.kz-map{position:relative;display:flex;flex-direction:column;padding:8px 44px 8px 20px;border-radius:20px;background-color:color-mix(in srgb,var(--color-fg) 4%,var(--color-bg));background-image:radial-gradient(color-mix(in srgb,var(--color-fg) 16%,transparent) .8px,transparent .8px);background-size:16px 16px;border:1px solid var(--color-border-line)}
+.kz-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.kz-tier{position:relative;display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;padding:30px 0}
+.kz-tl{position:relative;z-index:1;padding-top:6px}
+.kz-tl .no{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--k-key)}
+.kz-tl h2{margin:2px 0 0;font-size:17px;font-weight:700;line-height:1.3}
+.kz-tl p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--color-fg-muted)}
+.kz-row{position:relative;z-index:1;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:stretch}
+.kz-zones{position:relative;z-index:1;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.kz-zone{border-radius:16px;padding:14px 16px 16px;background:transparent;border:1px solid color-mix(in srgb,var(--color-fg) 14%,transparent);display:flex;flex-direction:column;gap:10px}
+.kz-zone h3{margin:0 2px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.kz-zone h3 span{font-weight:400;color:var(--color-fg-muted);font-size:12px}
+.kz-zone .kz-card .kz-num{font-size:clamp(22px,2.2vw,28px)}
+.kz-zone .kz-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+
+/* card */
+.kz-card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:8px;min-height:132px;padding:16px 18px 18px;border-radius:14px;background:var(--color-bg);border:1px solid var(--color-border-line);--s:var(--k-none)}
+.kz-card:focus-visible{outline:2.5px solid var(--k-key);outline-offset:3px}
+.kz-card.sel{background:#121212;border-color:#121212;color:#fff}
+.kz-card.sel .lbl{color:rgba(255,255,255,.65)}
+.kz-card.sel .kz-chip{background:rgba(255,255,255,.12);color:#fff}
+.kz-card.sel .kz-plats span{color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.25)}
+.kz-card .nm{font-size:14px;font-weight:700;line-height:1.4}
+.kz-card .kz-num{white-space:nowrap;font-size:clamp(24px,2.8vw,30px);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin-top:auto}
+.kz-card .lbl{font-size:12px;line-height:1.5;color:var(--color-fg-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kz-num.up{color:var(--k-up)}.kz-num.up::before{content:"▲ ";font-size:.55em;vertical-align:.25em}
+.kz-num.down{color:var(--k-down)}.kz-num.down::before{content:"▼ ";font-size:.55em;vertical-align:.25em}
+.kz-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:11px;font-weight:600;padding:3px 8px 3px 6px;border-radius:999px;background:var(--sp,var(--p-none));color:#121212;min-height:20px}
+.kz-chip:empty{background:var(--k-soft);min-width:72px}
+.kz-dot{width:8px;height:8px;border-radius:50%;background:var(--s);flex:none}
+.s-running,.s-on_track{--s:var(--k-run);--sp:var(--p-run)}.s-off_track{--s:var(--k-off);--sp:var(--p-off)}.s-not_running{--s:var(--k-idle);--sp:var(--p-idle)}.s-not_built{--s:var(--k-none);--sp:var(--p-none)}.s-hers{--s:var(--k-hers);--sp:var(--p-hers)}
+.kz-card.s-not_built:not(.sel){background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--color-fg) 4%,transparent) 6px 7px),var(--color-bg)}
+.kz-card.s-not_built .kz-dot{background:transparent;border:1.5px solid var(--s)}
+.kz-card.wide{grid-column:1/-1}
+.kz-goalrow{grid-template-columns:minmax(0,420px)}
+.kz-plats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.kz-plats span{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg-muted);display:inline-flex;align-items:center;gap:5px}
+.kz-plats span.auto::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--k-run)}
+.kz-card.dim{opacity:.38}
+.kz-card.hot{border-color:var(--k-ink)}
+
+/* wires */
+.kz-wires .base{fill:none;stroke:color-mix(in srgb,var(--color-fg) 40%,transparent);stroke-width:1}
+.kz-wires .end{fill:var(--color-bg);stroke:color-mix(in srgb,var(--color-fg) 55%,transparent);stroke-width:1}
+.kz-wires .base.idle{stroke-width:.5;stroke-dasharray:2 2}
+.kz-wires .flow{fill:none;stroke-width:.5;stroke-dasharray:2 2}
+.kz-wires .back{fill:none;stroke:color-mix(in srgb,var(--color-fg) 50%,transparent);stroke-width:.5;stroke-dasharray:2 2}
+.kz-wires .tag{font-size:11px;fill:var(--color-fg-muted)}
+.kz-wires .dim{opacity:.15}
+.kz-wires .hot.base{stroke:var(--k-key)}
+
+/* loop panel */
+.kz-det:empty{display:none}
+.kz-det{container:kzmap/inline-size;grid-column:1/-1;position:relative;z-index:2;margin-top:16px;border-radius:18px;border:1.5px solid var(--k-ink);background:var(--color-bg);padding:20px clamp(16px,3vw,28px) 22px}
+.kz-dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-right:40px}
+.kz-dh h3{margin:0;font-size:19px;font-weight:700}
+.kz-dh .when{font-size:12px;color:var(--color-fg-muted)}
+.kz-x{all:unset;cursor:pointer;position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;background:var(--k-soft)}
+.kz-x:focus-visible{outline:2.5px solid var(--k-key);outline-offset:2px}
+.kz-kpi{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px;padding-bottom:14px;border-bottom:1px solid var(--color-border-line)}
+.kz-kpi div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kz-kpi .k{font-size:11px;color:var(--color-fg-muted)}
+.kz-kpi .v{font-size:14px}
+.kz-kpi div:last-child .v{font-size:20px;font-weight:300}
+.kz-sub{font-size:12px;font-weight:600;margin:18px 0 10px;color:var(--color-fg-muted)}
+.kz-arch{position:relative}
+.kz-flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);gap:28px 48px;padding:26px 34px 24px;border-radius:12px;background-color:color-mix(in srgb,var(--color-fg) 4%,var(--color-bg));background-image:radial-gradient(color-mix(in srgb,var(--color-fg) 16%,transparent) .8px,transparent .8px);background-size:16px 16px}
+.kz-fc{display:flex;flex-direction:column;gap:26px;min-width:0;position:relative;z-index:1}
+.kz-fw{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.kz-fw path{fill:none;stroke:color-mix(in srgb,var(--k-ink) 45%,transparent);stroke-width:1}
+.kz-fw path.plan,.kz-fw path.back.plan{stroke-width:.5;stroke-dasharray:2 2}
+.kz-fw path.back{stroke:var(--k-key)}
+.kz-fw path.ng{stroke:var(--k-off);stroke-width:.5;stroke-dasharray:2 2}
+.kz-fw circle.port{fill:var(--color-bg);stroke:color-mix(in srgb,var(--k-ink) 45%,transparent);stroke-width:1}
+.kz-fw circle.port.back{stroke:var(--k-key)}
+.kz-fw circle.port.ng{stroke:var(--k-off)}
+.kz-fw text{font-size:10.5px;font-weight:700;fill:var(--k-key)}
+.kz-fn,.kz-dia{position:relative;z-index:1}
+.kz-fn{background:var(--color-bg);border:1px solid color-mix(in srgb,var(--k-ink) 16%,transparent);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;min-width:0}
+.kz-fn .nh{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}
+.kz-fn .nt{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--color-fg-muted)}
+.kz-fn p{margin:0}
+.kz-fn code,.kz-dia code{display:block;margin-top:6px;padding:4px 6px;border-radius:5px;background:color-mix(in srgb,var(--color-fg) 6%,var(--color-bg));font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;color:var(--color-fg)}
+.kz-fn.plan{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--k-ink) 4%,transparent) 6px 7px),var(--color-bg)}
+.kz-fn.trig{background:var(--k-key);border-color:var(--k-key);color:#fff}
+.kz-fn.trig .nt{color:rgba(255,255,255,.75)}
+.kz-fn.trig code{background:rgba(255,255,255,.14);color:#fff}
+.kz-fn.trig .kz-have.y{background:rgba(255,255,255,.2);color:#fff}
+.kz-fn.out{background:var(--k-lime);border-color:var(--k-lime);color:#1a1d05}
+.kz-fn.out .nt{color:#4a5310}
+.kz-fn.out code{background:rgba(20,17,46,.08);color:#1a1d05}
+.kz-fn.out.plan{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(20,17,46,.07) 6px 7px),color-mix(in srgb,var(--k-lime) 45%,var(--color-bg));border-color:color-mix(in srgb,var(--k-lime) 70%,var(--color-bg))}
+.kz-fn.out .kz-have{background:rgba(20,17,46,.1);color:#1a1d05}
+.kz-fn.step{border-left:0;position:relative;padding-left:12px}
+.kz-fn.ng{background:var(--p-off);border-color:var(--p-off);color:#121212}
+.kz-fn.ng .nt{color:#121212}
+.kz-fn.to ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.kz-fn.to li{font-size:12px;padding:3px 8px;border-radius:6px;background:#121212;color:#fff}
+.kz-dia{display:grid;grid-template-columns:.5fr auto 1.5fr;align-items:start;gap:12px;font-size:12.5px;line-height:1.55}
+.kz-dia .dg{flex:none;width:30px;height:30px;margin:6px 4px 0;transform:rotate(45deg);border-radius:6px;background:var(--k-key);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.kz-dia .dg i{font-style:normal;transform:rotate(-45deg)}
+.kz-dia.plan .dg{background:color-mix(in srgb,var(--k-key) 45%,var(--color-bg))}
+.kz-dia .dt{min-width:0;flex:1}
+.kz-dia .nh{display:flex;gap:6px;align-items:center;margin-bottom:2px}
+.kz-dia .nt{font-size:12px;font-weight:700}
+.kz-dia p{margin:0;color:var(--color-fg-muted)}
+.kz-fback{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:12px}
+.kz-fback .nt{font-size:11px;font-weight:700;color:var(--k-key)}
+.kz-have{flex:none;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.kz-have.y{background:var(--p-run);color:#121212}
+.kz-have.n{background:var(--p-idle);color:#121212}
+.kz-build table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+.kz-build th{text-align:left;font-size:11px;font-weight:600;color:var(--color-fg-muted);padding:0 10px 6px 0;border-bottom:1px solid var(--color-border-line)}
+.kz-build td{padding:8px 10px 8px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.kz-build td.no{font-variant-numeric:tabular-nums;color:var(--color-fg-muted);width:2em}
+.kz-build td.p{font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:color-mix(in srgb,var(--k-key) 70%,var(--color-fg));overflow-wrap:anywhere;max-width:280px}
+@container kzmap (max-width:680px){
+ .kz-flow{display:flex;flex-direction:column;gap:22px;padding:34px 30px 20px}
+ .kz-fc{display:contents}
+ .kz-fn.trig{order:1}.kz-fn.in{order:2}.kz-fn.step{order:3}.kz-dia{order:4}.kz-fn.out{order:5}.kz-fn.to{order:6}.kz-fn.ng{order:7}
+ .kz-fw text{display:none}
+ .kz-dia{grid-template-columns:auto 1fr}.kz-dia>span:first-child{display:none}
+ .kz-build thead{display:none}
+ .kz-build tr{display:grid;grid-template-columns:2em 1fr auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--color-border-line)}
+ .kz-build td{border:0;padding:0}
+ .kz-build td:nth-child(3),.kz-build td:nth-child(4){grid-column:2/4}
+ .kz-build td:nth-child(5){grid-column:3;grid-row:1}
+}
+.kz-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:18px}
+.kz-notes div{background:var(--k-soft);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6}
+.kz-notes dt{font-size:11px;font-weight:700;margin-bottom:2px}
+.kz-notes dd{margin:0}
+.kz-notes .gap{background:color-mix(in srgb,var(--k-off) 10%,var(--color-bg))}
+@media (max-width:640px){
+ .kz-map{padding-right:22px}
+ .kz-tier{grid-template-columns:1fr;gap:10px}
+ .kz-tl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+ }
+
+/* layout + side plan */
+.kz-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media (max-width:1100px){.kz-body{grid-template-columns:minmax(0,1fr)}}
+.kz-side{border-radius:20px;background:var(--color-bg);border:1px solid var(--color-border-line);padding:16px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.kz-side h2{font-size:17px;font-weight:700;margin:0}
+.kz-side-src{margin:-4px 0 2px;font-size:11.5px;color:var(--color-fg-muted)}
+.kz-side h3{font-size:12px;font-weight:700;margin:10px 2px 0;color:var(--color-fg-muted)}
+.kz-ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kz-ptiles div{border-radius:12px;padding:10px 6px 8px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.kz-ptiles b{font-size:26px;font-weight:300;line-height:1.05}
+.kz-ptiles span{font-size:11px;color:rgba(18,18,18,.65)}
+.kz-ptiles div{color:#121212}.kz-ptiles .t-day{background:var(--p-run)}
+.kz-ptiles .t-next{background:var(--p-hers)}
+.kz-ptiles .t-hai{background:var(--p-idle)}
+.kz-ev{all:unset;color:#121212;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:14px;padding:9px 10px 10px;background:var(--e);font-size:12.5px;line-height:1.5}
+.kz-ev:focus-visible{outline:2.5px solid var(--k-key);outline-offset:2px}
+.kz-ev:hover{outline:1px solid color-mix(in srgb,var(--k-ink) 30%,transparent)}
+.kz-ev .eh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kz-ev .ty{font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.kz-ev .ty::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ed);transform:rotate(45deg)}
+.kz-ev .tm{font-size:12px;font-weight:600}
+.kz-ev .eb{background:rgba(255,255,255,.72);border-radius:10px;padding:7px 9px}
+.kz-ev .ef{font-size:11px;color:rgba(18,18,18,.6)}
+.kz-ev.t-auto{--e:var(--p-run);--ed:#121212}
+.kz-ev.t-talk{--e:var(--p-hers);--ed:#121212}
+.kz-ev.t-hai{--e:var(--p-idle);--ed:#121212}
+.kz-ev.t-fix{--e:var(--p-off);--ed:#121212}
+.kz-ev.t-make{--e:var(--k-lime);--ed:#121212}
+
+/* steps & guide */
+.kz-next h2,.kz-guide summary{font-size:17px;font-weight:700;margin:0}
+.kz-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.kz-steps div{border-radius:14px;padding:14px;background:var(--k-soft);font-size:13px;line-height:1.6}
+.kz-steps b{display:block;font-size:14px;margin:2px 0 4px}
+.kz-steps .no{font-size:11px;font-weight:700;color:var(--k-key);letter-spacing:.08em}
+.kz-guide{padding-top:8px}
+.kz-guide summary{cursor:pointer}
+.kz-guide dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 24px;margin:16px 0 0}
+.kz-guide dt{font-size:12px;font-weight:700;color:var(--k-key)}
+.kz-guide dd{margin:4px 0 0;font-size:13px;line-height:1.7}
+.kz-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.kz-src{font-size:12px;color:var(--color-fg-muted);margin:0}
+
+@media (prefers-reduced-motion:no-preference){
+ .kz-card{animation:kzin .6s var(--cds-ease-out,cubic-bezier(.2,.7,.2,1)) backwards;animation-delay:calc(var(--i,0)*45ms);transition:transform .25s ease,opacity .25s ease}
+ .kz-card:hover{transform:translateY(-3px)}
+ @keyframes kzin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ .kz-wires .flow{animation:kzflow 1.6s linear infinite}
+ .kz-wires .back{animation:kzflow 2.4s linear infinite reverse}
+ @keyframes kzflow{to{stroke-dashoffset:-8}}
+ .kz-det{animation:kzopen .28s var(--cds-ease-out,ease-out) backwards}
+ @keyframes kzopen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+ .kz-dot{transition:none}
+ .kz-card.s-off_track .kz-dot{animation:kzpulse 1.8s ease-in-out infinite}
+ @keyframes kzpulse{0%,100%{opacity:1}50%{opacity:.35}}
+}
+@media print{.kz-card{animation:none}}
+</style>
+
+<div class="kz">
+  <header class="kz-hero" id="top" data-embeddable>
+    <div class="kz-meta"><b>いまの位置</b><span>Orcaの状態ファイル　2026/12/20 19:32</span></div>
+    <div class="kz-now">
+      <div>
+        <section class="kz-pane" aria-label="毎月の収支">
+          <h2>毎月の収支<span>収入 − 道具代</span></h2>
+          <p class="kz-big tnum">−$325<small><b>赤字</b>／月＋MiniMax</small></p>
+          <div class="kz-cover">
+            <div class="kz-cover-top"><span>道具代をどこまで払えているか</span><span class="tnum">$325</span></div>
+            <div class="kz-ticks" role="img" aria-label="道具代のうち収入で払えている割合 0%"><span class="mk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span><span class="tk"></span></div>
+            <div class="kz-cover-cap">収入 $0 ／ 道具代 $325＋MiniMax　→　払えている割合 0%</div>
+          </div>
+          <ul class="kz-costs">
+            <li>Claude<b class="tnum">$100</b></li><li>Antigravity<b class="tnum">$100</b></li><li>ChatGPT（Codex）<b class="tnum">$100</b></li><li>Figma<b class="tnum">$25</b></li><li class="q">MiniMax<b>金額未確認</b></li>
+          </ul>
+        </section>
+        <div class="kz-days">
+          <div><span>2027年まで</span><b class="tnum" data-draw="days" data-to="2027-01-01">—</b></div>
+          <div><span>2028年まで</span><b class="tnum" data-draw="days" data-to="2028-01-01">—</b></div>
+          <div class="nx"><span>次の節目</span><em>12/21（月）21:00　手法の見直しと投稿の再開</em></div>
+        </div>
+      </div>
+      <section class="kz-pane" aria-label="3つの柱のフェーズ">
+        <h2>3つの柱の段階<span>Orcaの段階表（12/20 19:32）</span></h2>
+        <ol class="kz-ph">
+          <li><span class="no">1</span><span class="nm">トレード</span><span class="amt tnum">0<small>／年3,000万円</small></span>
+            <div class="kz-seg"><div class="cur"><span>0　仮想で確かめる</span><i></i><u style="--f:4%"></u></div><div class=""><span>1　小さく実弾</span><i></i><u></u></div><div class=""><span>2　勝った枠だけ増やす</span><i></i><u></u></div><div class=""><span>3　2028年の判定と元手</span><i></i><u></u></div></div>
+            <p>段階0　仮想で確かめる。条件 0/5　｜　いま〜2027-04-30（推定）　過去のシミュレーションは手数料込みで<span class="dn">▼−17.2万円</span>（推定）</p><p class="nx">次の条件：実物の値段 20取引日・IV の真ん中 20%以下</p></li>
+          <li><span class="no">2</span><span class="nm">発信</span><span class="amt tnum">0<small>／年500万円</small></span>
+            <div class="kz-seg"><div class="cur"><span>0　公開を始めて、コメントの付く型を見つける</span><i></i><u style="--f:4%"></u></div><div class=""><span>1　根拠地を決める</span><i></i><u></u></div><div class=""><span>2　受け皿を開いて、最初の収益を得る</span><i></i><u></u></div><div class=""><span>3　年500万円の速さに乗せる</span><i></i><u></u></div></div>
+            <p>段階0　公開を始めて、コメントの付く型を見つける。条件 0/4　｜　2026-12-21〜2027-01-31（約6週）</p><p class="nx">次の条件：4週続けて週5本以上・累計20本</p></li>
+          <li><span class="no">3</span><span class="nm">事業</span><span class="amt tnum">0<small>／年1,500万円</small></span>
+            <div class="kz-seg"><div class="cur"><span>0　売る物を決めて、窓口を開く</span><i></i><u style="--f:25%"></u></div><div class=""><span>1　最初の売上</span><i></i><u></u></div><div class=""><span>2　続く売上を積む</span><i></i><u></u></div><div class=""><span>3　2028年の柱にする</span><i></i><u></u></div></div>
+            <p>段階0　売る物を決めて、窓口を開く。条件 1/4　｜　2026-12-21〜2027-02-28</p><p class="nx">次の条件：相談のメニュー 1枚</p></li>
+        </ol>
+      </section>
+    </div>
+    <div class="kz-stats" id="stats">
+      <div class="kz-stat"><span>箱の数</span><b class="tnum dash-skeleton" data-draw="n-all" data-source="counts" data-field="n" data-where="state=all">—</b></div>
+      <div class="kz-stat s-running"><span>動いている</span><b class="tnum dash-skeleton" data-draw="n-on" data-source="counts" data-field="n" data-where="state=on_track">—</b></div>
+      <div class="kz-stat s-off_track"><span>目標から外れている</span><b class="tnum dash-skeleton" data-draw="n-off" data-source="counts" data-field="n" data-where="state=off_track">—</b></div>
+      <div class="kz-stat s-not_running"><span>まだ動いていない・まだない</span><b class="tnum dash-skeleton" data-draw="n-idle" data-source="counts" data-field="n" data-where="state=idle">—</b></div>
+      <div class="kz-stat s-hers"><span>本人が運用</span><b class="tnum dash-skeleton" data-draw="n-hers" data-source="counts" data-field="n" data-where="state=hers">—</b></div>
+    </div>
+  </header>
+  <p class="kz-hint">下の地図の箱を押すと、その箱の回り方が開きます。</p>
+
+  <div class="kz-legend" id="legend">
+    <span class="s-running"><i class="kz-dot"></i>動いている</span>
+    <span class="s-off_track"><i class="kz-dot"></i>目標から外れている</span>
+    <span class="s-not_running"><i class="kz-dot"></i>作ったが、まだ動いていない</span>
+    <span class="s-not_built"><i class="kz-dot" style="background:transparent;border:1.5px solid var(--s)"></i>まだない</span>
+    <span class="s-hers"><i class="kz-dot"></i>本人が運用</span>
+    <span><i class="kz-flowkey"></i>いま流れている受け渡し</span>
+    <span><i class="kz-backkey"></i>数字の戻り</span>
+    <span><b style="color:var(--k-up)">▲</b>上がり　<b style="color:var(--k-down)">▼</b>下がり</span>
+  </div>
+
+  <div class="kz-body">
+  <div class="kz-map" id="map" data-embeddable>
+    <svg class="kz-wires" data-draw="wires" data-source="boxes" role="img" aria-label="箱どうしの受け渡しを示す線。上の目標から下の事業へ流れ、数字回収から需要メモと目標の追跡へ戻る"></svg>
+
+    <section class="kz-tier" id="t1">
+      <div class="kz-tl"><span class="no">01</span><h2>目標</h2><p>毎晩、全部の箱を目標と比べる</p></div>
+      <div class="kz-row kz-goalrow">
+        <button type="button" class="kz-card" data-box="G0" style="--i:0"><span class="kz-chip" data-draw="st"></span><span class="nm">目標の追跡</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=G0">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=G0">—</span></button>
+      </div>
+      <div class="kz-det" data-draw="detail" data-tier="1" data-source="boxes" aria-live="polite"></div>
+    </section>
+
+    <section class="kz-tier" id="t2">
+      <div class="kz-tl"><span class="no">02</span><h2>稼ぐ仕組み</h2><p>自動売買と、どのサイトにも出せる発信</p></div>
+      <div class="kz-zones">
+        <div class="kz-zone" id="zone-trade">
+          <h3>自動売買<span>毎晩21:00の議論、いまは仮想</span></h3>
+          <div class="kz-row">
+            <button type="button" class="kz-card" data-box="T1" style="--i:1"><span class="kz-chip" data-draw="st"></span><span class="nm">デイトレ（日本・米国）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=T1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=T1">—</span></button>
+            <button type="button" class="kz-card" data-box="T2" style="--i:2"><span class="kz-chip" data-draw="st"></span><span class="nm">100倍オプション</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=T2">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=T2">—</span></button>
+            <button type="button" class="kz-card" data-box="T3" style="--i:3"><span class="kz-chip" data-draw="st"></span><span class="nm">投資信託の積立</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=T3">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=T3">—</span></button>
+          </div>
+        </div>
+        <div class="kz-zone" id="zone-media">
+          <h3>cross platform発信<span>需要から作る</span></h3>
+          <div class="kz-row">
+            <button type="button" class="kz-card" data-box="D1" style="--i:4"><span class="kz-chip" data-draw="st"></span><span class="nm">需要メモ</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=D1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=D1">—</span></button>
+            <button type="button" class="kz-card" data-box="W1" style="--i:5"><span class="kz-chip" data-draw="st"></span><span class="nm">テキスト（人らしさ）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=W1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=W1">—</span></button>
+            <button type="button" class="kz-card" data-box="V1" style="--i:6"><span class="kz-chip" data-draw="st"></span><span class="nm">画像・動画（how to）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=V1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=V1">—</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="kz-det" data-draw="detail" data-tier="2" data-source="boxes" aria-live="polite"></div>
+    </section>
+
+    <section class="kz-tier" id="t3">
+      <div class="kz-tl"><span class="no">03</span><h2>素材</h2><p>売買の判断も制作の過程も、AI tutorialとして残す</p></div>
+      <div class="kz-row">
+        <button type="button" class="kz-card" data-box="M1" style="--i:7"><span class="kz-chip" data-draw="st"></span><span class="nm">素材（売買の判断と制作の過程）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=M1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=M1">—</span></button>
+        <button type="button" class="kz-card" data-box="A1" style="--i:8"><span class="kz-chip" data-draw="st"></span><span class="nm">素材の置き場（asset library）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=A1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=A1">—</span></button>
+      </div>
+      <div class="kz-det" data-draw="detail" data-tier="3" data-source="boxes" aria-live="polite"></div>
+    </section>
+
+    <section class="kz-tier" id="t4">
+      <div class="kz-tl"><span class="no">04</span><h2>投稿先</h2><p>1件ずつ「はい」で公開し、数字を回収する</p></div>
+      <div class="kz-row">
+        <button type="button" class="kz-card" data-box="P1" style="--i:9"><span class="kz-chip" data-draw="st"></span><span class="nm">投稿（1件ずつangieの「はい」）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=P1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=P1">—</span>
+          <span class="kz-plats"><span>X</span><span class="auto">note</span><span>Zenn</span><span>YouTube</span><span>小红书</span><span class="auto">Bilibili</span><span>Reddit</span></span></button>
+        <button type="button" class="kz-card" data-box="N1" style="--i:10"><span class="kz-chip" data-draw="st"></span><span class="nm">数字回収（再生・コメント・保存・フォロー）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=N1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=N1">—</span></button>
+      </div>
+      <div class="kz-det" data-draw="detail" data-tier="4" data-source="boxes" aria-live="polite"></div>
+    </section>
+
+    <section class="kz-tier" id="t5">
+      <div class="kz-tl"><span class="no">05</span><h2>個人ブランド</h2><p>発信を信用に変える</p></div>
+      <div class="kz-row kz-goalrow">
+        <button type="button" class="kz-card" data-box="B1" style="--i:11"><span class="kz-chip" data-draw="st"></span><span class="nm">個人ブランドの資産・信用</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=B1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=B1">—</span></button>
+      </div>
+      <div class="kz-det" data-draw="detail" data-tier="5" data-source="boxes" aria-live="polite"></div>
+    </section>
+
+    <section class="kz-tier" id="t6">
+      <div class="kz-tl"><span class="no">06</span><h2>事業</h2><p>信用を売上に変える</p></div>
+      <div class="kz-row">
+        <button type="button" class="kz-card" data-box="C1" style="--i:12"><span class="kz-chip" data-draw="st"></span><span class="nm">DX/AIX相談</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=C1">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=C1">—</span></button>
+        <button type="button" class="kz-card" data-box="C2" style="--i:13"><span class="kz-chip" data-draw="st"></span><span class="nm">ジュエリー（好看不贵）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=C2">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=C2">—</span></button>
+        <button type="button" class="kz-card" data-box="C3" style="--i:14"><span class="kz-chip" data-draw="st"></span><span class="nm">ほかの事業（what else?）</span><span class="kz-num" data-draw="num" data-source="boxes" data-field="num" data-where="id=C3">—</span><span class="lbl" data-draw="lbl" data-source="boxes" data-field="label" data-where="id=C3">—</span></button>
+      </div>
+      <div class="kz-det" data-draw="detail" data-tier="6" data-source="boxes" aria-live="polite"></div>
+    </section>
+  </div>
+  <aside class="kz-side" id="plan" aria-label="これからの予定" data-embeddable>
+      <h2>これからの予定</h2>
+      <p class="kz-side-src">12/20 19:32の状態ファイルと追跡の記録から</p>
+      <div class="kz-ptiles">
+        <div class="t-day"><b class="tnum">2</b><span>今日</span></div>
+        <div class="t-next"><b class="tnum">7</b><span>明日</span></div>
+        <div class="t-hai"><b class="tnum">1</b><span>「はい」待ち</span></div>
+      </div>
+      <h3>今日　12/20（日）</h3>
+      <button type="button" class="kz-ev t-talk" data-go="G0"><span class="eh"><span class="ty">済</span><span class="tm tnum">19:30</span></span><span class="eb">初めての追跡が動いた。外れ1・動いていない6。実際に止まっているのは投稿だけ</span><span class="ef">plan-check　｜　目標の追跡</span></button>
+      <button type="button" class="kz-ev t-fix" data-go="T1"><span class="eh"><span class="ty">直す</span><span class="tm tnum">20:40</span></span><span class="eb">デイトレと100倍の状態ファイルを書き直す（15:24の棚卸しのままで「動いていない」と出ている）</span><span class="ef">analysis-bot　｜　デイトレ・100倍</span></button>
+      <h3>明日　12/21（月）</h3>
+      <button type="button" class="kz-ev t-auto" data-go="N1"><span class="eh"><span class="ty">自動</span><span class="tm tnum">6:20</span></span><span class="eb">数字回収。公開ページから再生・コメント・保存を読む（投稿はまだ0本）</span><span class="ef">bunseki　｜　数字回収</span></button>
+      <button type="button" class="kz-ev t-auto" data-go="M1"><span class="eh"><span class="ty">自動</span><span class="tm tnum">6:30</span></span><span class="eb">前夜の議論と売買の結果から、素材の記録を1件作る</span><span class="ef">recorder-bot　｜　素材</span></button>
+      <button type="button" class="kz-ev t-auto" data-go="D1"><span class="eh"><span class="ty">自動</span><span class="tm tnum">6:40</span></span><span class="eb">需要メモの初回。今日の問いと切り口3つ、提案3つ</span><span class="ef">marketing-bot　｜　需要メモ</span></button>
+      <button type="button" class="kz-ev t-auto" data-go="W1"><span class="eh"><span class="ty">自動</span><span class="tm tnum">7:30・8:30</span></span><span class="eb">下書きを書き、8:30に需要の判定とhuman_check（80点）</span><span class="ef">write　｜　テキスト</span></button>
+      <button type="button" class="kz-ev t-hai" data-go="P1"><span class="eh"><span class="ty">angieの「はい」</span><span class="tm">合格した物から</span></span><span class="eb">投稿を1件ずつ見て「はい」を出す。「はい」の物だけ公開される</span><span class="ef">angie　｜　投稿</span></button>
+      <button type="button" class="kz-ev t-auto" data-go="T1"><span class="eh"><span class="ty">自動</span><span class="tm tnum">20:40</span></span><span class="eb">デイトレの準備。候補の銘柄と指標・決算の予定を集める</span><span class="ef">analysis-bot　｜　デイトレ</span></button>
+      <button type="button" class="kz-ev t-talk" data-go="T1"><span class="eh"><span class="ty">議論</span><span class="tm tnum">21:00</span></span><span class="eb">手法の見直し（手数料込みで赤字のため）と、投稿の再開</span><span class="ef">analysis-bot ほか　｜　デイトレ・投稿</span></button>
+  </aside>
+  </div>
+
+  <section class="kz-next" id="next" data-embeddable>
+    <h2>抜けている回り方と、作る順番</h2>
+    <div class="kz-steps">
+      <div><span class="no">01　まず作る</span><b>数字回収の残り5サイト</b>自動で取れるのはnoteとBilibiliだけで、X・小红书・Reddit・YouTube・Zennは取れない。ここが埋まらないと、需要メモは自分の投稿の当たり外れを知らないまま回る。</div>
+      <div><span class="no">02</span><b>トレードの配分と実際の差</b>配分は推定で、いちばん大きいトレード3,000万円は過去のシミュレーションが赤字のまま。毎晩の追跡で実際の数字と比べ直す。</div>
+      <div><span class="no">03</span><b>ブランドを売上に変える受け皿</b>フォローや信用を測っておらず、相談の申込窓口もジュエリーの販売先もない。伸びてもお金になる道がまだない。</div>
+    </div>
+  </section>
+
+  <details class="kz-guide" id="guide">
+    <summary>この画面の見た目の決まり</summary>
+    <dl>
+      <div><dt>色</dt><dd>地は薄い灰、カードは白、文字と強調は黒。色は意味ごとに4つのパステルだけを、面でしっかり塗る：<span class="kz-sw" style="background:#c3ecf5"></span>水色＝動いている・自動、<span class="kz-sw" style="background:#ffd5bd"></span>桃＝外れている・直す、<span class="kz-sw" style="background:#fbe5a0"></span>黄＝まだ動いていない・「はい」待ち、<span class="kz-sw" style="background:#e1d8ff"></span>藤＝本人が運用・議論。差し色は<span class="kz-sw" style="background:#d4f25a"></span>ライム（出力・作る）の1つだけ。同じ系統の薄い色をあちこちに散らさない。</dd></div>
+      <div><dt>グラフの上下</dt><dd>上がりは<b style="color:var(--k-up)">赤▲</b>、下がりは<b style="color:var(--k-down)">緑▼</b>。状態の色には赤と緑を使わず、上下と混ざらないようにする。色だけに頼らず、必ず記号と言葉も付ける。</dd></div>
+      <div><dt>文字</dt><dd>見出しは短く素直に（目標、素材、投稿先）。大きな数字は細字（weight 300）で大きく、1つの箱に数字は1つ。説明は12px前後、灰色。</dd></div>
+      <div><dt>格子</dt><dd>8pxの倍数。上から下へ6段、左に段の番号と名前。箱の角は14px、選んだ箱は黒く塗る。箱の上の色線と影は使わない（状態は札の色で示す）。幅が狭いときは段の名前を上に回す。</dd></div>
+      <div><dt>流れ図</dt><dd>箱を開くと、その箱の仕組みを上から下への流れ図で示す。藍で塗った札がきっかけ、白が入力と処理、◆が点検（いいえは橙の点線で横へ）、ライムが出力、紺の札が渡し先。「ある」は動いていると確認できたもの、斜線の「案・作る」はまだないもの。下の表の順に作れば回る。</dd></div>
+      <div><dt>動き</dt><dd>点線はすべて0.5px、点2・間2。いま動いている受け渡しだけ、色の付いた点線が流れる。数字の戻りは灰色の点線が逆向きにゆっくり動く。箱は開いたときに一度だけ浮かび上がる。1.2秒より速い繰り返しは使わない。動きを減らす設定ではすべて止める。</dd></div>
+      <div><dt>参考にしたもの</dt><dd>本人のPinterestボード「bms」：点の方眼の上のノード図、細い直角の線と丸い継ぎ目、選んだノードは黒、藍とライム、細字の大きな数字、紺の面に数字の札。Mobbin：incident.io、Asana、Attio、n8n。Figma：デジタル庁デザインシステム、Charts &amp; Infographics。</dd></div>
+    </dl>
+  </details>
+  <p class="kz-src">中身は12/20 19:32時点（Mac miniから押し出した控え）のOrcaの全体像.md・状態ファイル・追跡の記録から作っています。素材の置き場とwhat elseはOrcaの11箱にないため、こちらで足しました。</p>
+</div>
+
+<script>
+window.KZ = {sel: null, hot: null};
+window.KZ_STATE = {running: '動いている', on_track: '順調', off_track: '目標から外れている', not_running: 'まだ動いていない', not_built: 'まだない', hers: '本人が運用'};
+window.KZ_EDGES = [
+  ['G0','T1',0],['G0','D1',0],
+  ['T1','M1',0],['T2','M1',0],
+  ['D1','W1',0],['D1','V1',0],
+  ['M1','A1',0],['W1','A1',0],['V1','A1',0],
+  ['A1','P1',0],['P1','N1',0],['P1','B1',0],
+  ['B1','C1',0],['B1','C2',0],['B1','C3',0],
+  ['N1','D1',1],['N1','G0',1]
+];
+dash.calc('counts', {
+  title: '状態ごとの箱の数',
+  description: '箱の一覧を状態ごとに数えたもの。on_track は「動いている」と「順調」の合計、idle は「まだ動いていない」と「まだない」の合計',
+  inputs: ['boxes'],
+  fn: (boxes) => {
+    const c = (f) => boxes.filter(f).length;
+    return [
+      {state: 'all', n: boxes.length},
+      {state: 'on_track', n: c((r) => r.state === 'on_track' || r.state === 'running')},
+      {state: 'off_track', n: c((r) => r.state === 'off_track')},
+      {state: 'idle', n: c((r) => r.state === 'not_running' || r.state === 'not_built')},
+      {state: 'hers', n: c((r) => r.state === 'hers')}
+    ];
+  }
+});
+window.kzCalm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.kzCount = (state) => (el) => {
+  const d = dash.data('counts');
+  if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = d.data.find((x) => x.state === state);
+  const n = r ? r.n : 0;
+  window.KZ_COUNTED = window.KZ_COUNTED || {};
+  if (window.kzCalm() || window.KZ_COUNTED[state] || n === 0) { el.textContent = String(n); return; }
+  window.KZ_COUNTED[state] = true;
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 800); el.textContent = String(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+dash.draw('n-all', window.kzCount('all'));
+dash.draw('n-on', window.kzCount('on_track'));
+dash.draw('n-off', window.kzCount('off_track'));
+dash.draw('n-idle', window.kzCount('idle'));
+dash.draw('n-hers', window.kzCount('hers'));
+
+window.kzRow = (el) => {
+  const node = el.closest('[data-box]');
+  const d = dash.data('boxes');
+  if (!node || d.status !== 'ok') return null;
+  return d.data.find((r) => r.id === node.dataset.box) || null;
+};
+window.kzHighlight = (id) => {
+  window.KZ.hot = id;
+  const linked = new Set([id]);
+  if (id) window.KZ_EDGES.forEach(([a, b]) => { if (a === id) linked.add(b); if (b === id) linked.add(a); });
+  document.querySelectorAll('.kz-wires [data-a]').forEach((p) => {
+    const on = id && (p.dataset.a === id || p.dataset.b === id);
+    p.classList.toggle('hot', !!on);
+    p.classList.toggle('dim', !!id && !on);
+  });
+  document.querySelectorAll('.kz-card[data-box]').forEach((c) => {
+    c.classList.toggle('dim', !!id && !linked.has(c.dataset.box));
+  });
+};
+document.querySelectorAll('.kz-ev[data-go]').forEach((e) => e.addEventListener('click', () => { const c = document.querySelector('.kz-card[data-box="' + e.dataset.go + '"]'); if (!c) return; if (window.KZ.sel !== e.dataset.go) c.click(); c.scrollIntoView({block: 'center', behavior: window.kzCalm() ? 'auto' : 'smooth'}); }));
+const KZ_STATES = ['running','on_track','off_track','not_running','not_built','hers'];
+dash.draw('st', (el) => {
+  const r = window.kzRow(el);
+  el.replaceChildren();
+  const node = el.closest('[data-box]');
+  if (!r) return;
+  const dot = document.createElement('i'); dot.className = 'kz-dot';
+  const t = document.createElement('span'); t.textContent = window.KZ_STATE[r.state] || r.state;
+  el.append(dot, t);
+  if (!node) return;
+  KZ_STATES.forEach((s) => node.classList.toggle('s-' + s, s === r.state));
+  node.classList.toggle('sel', window.KZ.sel === r.id);
+  node.setAttribute('aria-expanded', window.KZ.sel === r.id ? 'true' : 'false');
+  node.setAttribute('aria-label', r.name + '。' + (window.KZ_STATE[r.state] || '') + '。' + r.num + '、' + r.label + '。押すと回り方が開く');
+  node.onclick = () => {
+    window.KZ.sel = window.KZ.sel === r.id ? null : r.id;
+    dash.draw('detail'); dash.draw('st');
+    requestAnimationFrame(() => { dash.draw('wires'); const det = document.querySelector('.kz-det:not(:empty)'); if (det) det.scrollIntoView({block: 'nearest', behavior: window.kzCalm() ? 'auto' : 'smooth'}); });
+  };
+  node.onmouseenter = () => window.kzHighlight(r.id);
+  node.onmouseleave = () => window.kzHighlight(null);
+  node.onfocus = () => { if (node.matches(':focus-visible')) window.kzHighlight(r.id); };
+  node.onblur = () => window.kzHighlight(null);
+});
+dash.draw('num', (el) => {
+  const r = window.kzRow(el);
+  el.classList.toggle('up', !!r && r.dir === 'up');
+  el.classList.toggle('down', !!r && r.dir === 'down');
+  el.textContent = r ? r.num : '—';
+});
+dash.draw('days', (el) => { const t = new Date(el.dataset.to + 'T00:00:00+09:00'); const n = Math.ceil((t - Date.now()) / 86400000); el.textContent = n > 0 ? 'あと' + n.toLocaleString('ja-JP') + '日' : '到来'; });
+dash.draw('lbl', (el) => { const r = window.kzRow(el); el.textContent = r ? r.label : '—'; });
+
+dash.draw('detail', (el) => {
+  const d = dash.data('boxes');
+  el.replaceChildren();
+  if (d.status !== 'ok') return;
+  const r = d.data.find((x) => x.id === window.KZ.sel);
+  if (!r || String(r.tier) !== el.dataset.tier) return;
+  const where = 'id=' + encodeURIComponent(r.id);
+  const mk = (tag, cls, text, field) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    if (field) { e.dataset.source = 'boxes'; e.dataset.field = field; e.dataset.where = where; }
+    return e;
+  };
+  const head = mk('div', 'kz-dh');
+  const chip = mk('span', 'kz-chip s-' + r.state);
+  chip.append(mk('i', 'kz-dot'), mk('span', null, window.KZ_STATE[r.state] || r.state));
+  head.append(mk('h3', null, r.name, 'name'), chip, mk('span', 'when', '持ち主：' + r.owner + '　｜　' + r.updated + ' 時点'));
+  const x = mk('button', 'kz-x', '×'); x.type = 'button'; x.setAttribute('aria-label', '回り方を閉じる');
+  x.onclick = () => { const id = window.KZ.sel; window.KZ.sel = null; dash.draw('detail'); dash.draw('st'); requestAnimationFrame(() => { dash.draw('wires'); const b = document.querySelector('.kz-card[data-box="' + id + '"]'); if (b) b.focus(); }); };
+
+  let A = null; try { A = JSON.parse(r.arch || 'null'); } catch (e) { A = null; }
+  const tag = (have) => mk('span', 'kz-have ' + (have ? 'y' : 'n'), have ? 'ある' : '案・作る');
+  const kpi = mk('div', 'kz-kpi');
+  [['見る数字', r.kpi, 'kpi'], ['目標', r.target, 'target'], ['いま', r.num, 'num']].forEach(([k, v, f]) => { const d = mk('div'); d.append(mk('span', 'k', k), mk('span', 'v', v, f)); kpi.append(d); });
+  const parts = [x, head, kpi];
+  if (A) {
+    const sec = mk('section', 'kz-arch');
+    sec.append(mk('h4', 'kz-sub', '流れ図　上から下へ流れる。点検に通った物だけが先へ進み、左の線で次の回の入力に戻る'));
+    const flow = mk('div', 'kz-flow');
+    const c1 = mk('div', 'kz-fc'), c2 = mk('div', 'kz-fc mid'), c3 = mk('div', 'kz-fc');
+    const fnode = (kind, n, label, o) => {
+      const w = mk('div', 'kz-fn ' + kind + (n.h === false ? ' plan' : ''));
+      w.dataset.k = o;
+      const top = mk('div', 'nh'); top.append(mk('span', 'nt', label)); if (n.h != null) top.append(tag(n.h));
+      w.append(top, mk('p', null, n.b));
+      if (n.c) w.append(mk('code', null, n.c));
+      return w;
+    };
+    const tr = fnode('trig', A.trig, 'きっかけ', 'trig'); c1.append(tr);
+    const ins = A.inp.map((n, i) => fnode('in', n, '入力', 'in' + i)); c1.append(...ins);
+    const ng = fnode('ng', {b: A.ng || '先へ進めない'}, 'いいえ → 止める・直す', 'ng'); c3.append(ng);
+    const steps = A.do.map((t, i) => { const w = mk('div', 'kz-fn step'); w.dataset.k = 's' + i; const top = mk('div', 'nh'); top.append(mk('span', 'nt', '処理 ' + (i + 1))); w.append(top, mk('p', null, t)); return w; });
+    c2.append(...steps);
+    const dm = mk('div', 'kz-dia' + (A.chk.h ? '' : ' plan')); dm.dataset.k = 'chk';
+    const dg = mk('span', 'dg'); dg.append(mk('i', null, '?')); dg.setAttribute('aria-hidden', 'true');
+    const dt2 = mk('div', 'dt'); const dh = mk('div', 'nh'); dh.append(mk('span', 'nt', '点検：通るか'), tag(A.chk.h)); dt2.append(dh, mk('p', null, A.chk.b));
+    dm.append(mk('span'), dg, dt2); c2.append(dm);
+    const outs = A.out.map((n, i) => fnode('out', n, 'はい → 出力', 'o' + i)); c2.append(...outs);
+    const to = mk('div', 'kz-fn to'); to.dataset.k = 'to'; const th2 = mk('div', 'nh'); th2.append(mk('span', 'nt', '渡し先')); to.append(th2);
+    const tl = mk('ul'); A.to.forEach((t) => tl.append(mk('li', null, t))); to.append(tl); c2.append(to);
+    const NS = 'http://www.w3.org/2000/svg';
+    const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'kz-fw'); sv.setAttribute('aria-hidden', 'true');
+    const bl = mk('div', 'kz-fback' + (A.back.h ? '' : ' plan')); bl.append(mk('span', 'nt', '戻し'), tag(A.back.h), mk('span', null, A.back.b));
+    flow.append(sv, c1, c2, c3);
+    const route = () => {
+      const narrow = getComputedStyle(c1).display === 'contents';
+      const want = narrow ? '' : Math.max(0, dm.getBoundingClientRect().top - c3.getBoundingClientRect().top + (dm.offsetHeight - ng.offsetHeight) / 2) + 'px';
+      if (ng.style.marginTop !== want) ng.style.marginTop = want;
+      const fb = flow.getBoundingClientRect(); if (!fb.width) return;
+      sv.setAttribute('viewBox', '0 0 ' + fb.width + ' ' + fb.height); sv.replaceChildren();
+      const R = (n) => { const q = n.getBoundingClientRect(); return {l: q.left - fb.left, r: q.right - fb.left, t: q.top - fb.top, b: q.bottom - fb.top, cx: (q.left + q.right) / 2 - fb.left, cy: (q.top + q.bottom) / 2 - fb.top}; };
+      const pathOf = (pts) => {
+        let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+        for (let i = 1; i < pts.length - 1; i++) {
+          const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+          const r1 = Math.min(8, Math.hypot(x1 - x0, y1 - y0) / 2), r2 = Math.min(8, Math.hypot(x2 - x1, y2 - y1) / 2), rr = Math.min(r1, r2);
+          const ax = x1 - Math.sign(x1 - x0) * rr, ay = y1 - Math.sign(y1 - y0) * rr, bx = x1 + Math.sign(x2 - x1) * rr, by = y1 + Math.sign(y2 - y1) * rr;
+          d += ' L' + ax + ' ' + ay + ' Q' + x1 + ' ' + y1 + ' ' + bx + ' ' + by;
+        }
+        const L = pts[pts.length - 1]; return d + ' L' + L[0] + ' ' + L[1];
+      };
+      const draw = (pts, cls, label) => {
+        const p = document.createElementNS(NS, 'path'); p.setAttribute('d', pathOf(pts)); p.setAttribute('class', cls || ''); sv.append(p);
+        [pts[0], pts[pts.length - 1]].forEach(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3); c.setAttribute('class', 'port ' + (cls || '')); sv.append(c); });
+        if (label) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', label[0]); t.setAttribute('y', label[1]); t.textContent = label[2]; if (label[3]) t.setAttribute('text-anchor', label[3]); sv.append(t); }
+      };
+      const link = (A1, B1, cls, lab) => {
+        const a = R(A1), b = R(B1);
+        if (b.t >= a.b - 1 && Math.abs(a.cx - b.cx) < Math.min(a.r - a.l, b.r - b.l) / 2) { const my = (a.b + b.t) / 2; draw([[a.cx, a.b], [a.cx, my], [b.cx, my], [b.cx, b.t]], cls, lab && [a.cx + 6, my - 4, lab]); return; }
+        if (b.l >= a.r - 1) { const mx = (a.r + b.l) / 2; draw([[a.r, a.cy], [mx, a.cy], [mx, b.cy], [b.l, b.cy]], cls, lab && [a.r + 6, a.cy - 6, lab]); return; }
+        if (b.r <= a.l + 1) { const mx = (a.l + b.r) / 2; draw([[a.l, a.cy], [mx, a.cy], [mx, b.cy], [b.r, b.cy]], cls, lab && [a.l - 6, a.cy - 6, lab, 'end']); return; }
+        const my = (a.b + b.t) / 2; draw([[a.cx, a.b], [a.cx, my], [b.cx, my], [b.cx, b.t]], cls, lab && [a.cx + 6, my - 4, lab]);
+      };
+      const has = (n) => (n.classList.contains('plan') ? 'plan' : '');
+      const chain = [tr, ...ins];
+      for (let i = 1; i < chain.length; i++) link(chain[i - 1], chain[i], has(chain[i]));
+      link(ins[ins.length - 1], steps[0], '');
+      for (let i = 1; i < steps.length; i++) link(steps[i - 1], steps[i], '');
+      link(steps[steps.length - 1], dg, has(dm));
+      link(dg, outs[0], has(outs[0]), 'はい');
+      for (let i = 1; i < outs.length; i++) link(outs[i - 1], outs[i], has(outs[i]));
+      link(outs[outs.length - 1], to, '');
+      if (narrow) { const d = R(dg), g = R(ng); draw([[d.l, d.cy], [24, d.cy], [24, g.cy], [g.l, g.cy]], 'ng', [28, d.cy - 6, 'いいえ']); }
+      else { const d = R(dg), x = R(dt2), g = R(ng); const x0 = Math.max(x.r, d.r) + 6, mx = (x0 + g.l) / 2; draw([[x0, d.cy], [mx, d.cy], [mx, g.cy], [g.l, g.cy]], 'ng', [x0 + 4, d.cy - 6, 'いいえ']); }
+      const t = R(to), i0 = R(ins[0]);
+      const lane = 12;
+      draw([[t.l, t.cy], [lane, t.cy], [lane, i0.cy], [i0.l, i0.cy]], 'back ' + (A.back.h ? '' : 'plan'), [lane + 8, t.cy - 6, '戻し：次の回の入力へ']);
+    };
+    if (el.__ro) el.__ro.disconnect();
+    el.__ro = new ResizeObserver(() => route()); el.__ro.observe(flow);
+    requestAnimationFrame(route);
+    sec.append(flow, bl);
+    const bs = mk('section', 'kz-build');
+    bs.append(mk('h4', 'kz-sub', '回すための作業　この順に'));
+    const tb = mk('table'); const thd = mk('thead'); const hr = mk('tr');
+    ['', 'やること', 'どこで', 'できた印', ''].forEach((h) => hr.append(mk('th', null, h))); thd.append(hr); tb.append(thd);
+    const tbd = mk('tbody');
+    A.build.forEach((s2, i) => { const tr = mk('tr'); const td = mk('td'); td.append(tag(s2.h)); tr.append(mk('td', 'no', String(i + 1).padStart(2, '0')), mk('td', null, s2.w), mk('td', 'p', s2.p), mk('td', null, s2.d), td); tbd.append(tr); });
+    tb.append(tbd); bs.append(tb);
+    parts.push(sec, bs);
+  }
+  const notes = mk('dl', 'kz-notes');
+  [['latest', 'いまの様子', ''], ['goal_link', '5,000万円とのつながり', ''], ['gates', 'angieの「はい」が要る所', ''], ['gaps', '抜け', 'gap']].forEach(([f, label, cls]) => {
+    if (r[f] == null || r[f] === '') return;
+    const w = mk('div', cls);
+    w.append(mk('dt', null, label), mk('dd', null, r[f], f));
+    notes.append(w);
+  });
+  parts.push(notes);
+  el.append(...parts);
+});
+
+window.kzWires = (svg) => {
+  const NS = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const map = svg.parentElement;
+  if (!map) return;
+  const mb = map.getBoundingClientRect();
+  if (!mb.width) return;
+  svg.setAttribute('viewBox', '0 0 ' + mb.width + ' ' + mb.height);
+  const box = (id) => {
+    const n = map.querySelector('[data-box="' + id + '"]');
+    if (!n) return null;
+    const b = n.getBoundingClientRect();
+    return {l: b.left - mb.left, r: b.right - mb.left, t: b.top - mb.top, b: b.bottom - mb.top, cx: (b.left + b.right) / 2 - mb.left, cy: (b.top + b.bottom) / 2 - mb.top};
+  };
+  const dd = dash.data('boxes');
+  const rows = dd.status === 'ok' ? dd.data : [];
+  const W = mb.width;
+  let lane = 0;
+  window.KZ_EDGES.forEach(([a, b, back]) => {
+    const A = box(a), B = box(b);
+    if (!A || !B) return;
+    let d;
+    const R = 8;
+    if (back) {
+      const xo = Math.min(W - 6 - lane * 10, Math.max(A.r, B.r) + 24 + lane * 10);
+      lane++;
+      d = 'M' + A.r + ',' + A.cy + ' H' + (xo - R) + ' Q' + xo + ',' + A.cy + ' ' + xo + ',' + (A.cy - R) + ' V' + (B.cy + R) + ' Q' + xo + ',' + B.cy + ' ' + (xo - R) + ',' + B.cy + ' H' + (B.r + 4);
+    } else if (B.t >= A.b - 2) {
+      const x1 = A.cx, y1 = A.b, x2 = B.cx, y2 = B.t, my = (y1 + y2) / 2;
+      if (Math.abs(x1 - x2) < 2) d = 'M' + x1 + ',' + y1 + ' V' + y2;
+      else {
+        const sg = x2 > x1 ? 1 : -1, r = Math.min(R, Math.abs(x2 - x1) / 2, (y2 - y1) / 2);
+        d = 'M' + x1 + ',' + y1 + ' V' + (my - r) + ' Q' + x1 + ',' + my + ' ' + (x1 + sg * r) + ',' + my + ' H' + (x2 - sg * r) + ' Q' + x2 + ',' + my + ' ' + x2 + ',' + (my + r) + ' V' + y2;
+      }
+    } else if (Math.abs(A.cy - B.cy) < 40) {
+      const right = A.cx < B.cx;
+      d = 'M' + (right ? A.r : A.l) + ',' + A.cy + ' H' + (right ? B.l : B.r);
+    } else {
+      d = 'M' + A.cx + ',' + A.t + ' V' + B.b;
+    }
+    const src = rows.find((r) => r.id === a);
+    const live = !!src && (src.state === 'running' || src.state === 'on_track' || src.state === 'off_track');
+    const add = (cls, stroke) => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('class', cls);
+      p.dataset.a = a; p.dataset.b = b;
+      if (stroke) p.style.stroke = stroke;
+      svg.append(p);
+      return p;
+    };
+    if (back) { add('back'); return; }
+    const bp = add('base' + (live ? '' : ' idle'));
+    let pt = null;
+    try { pt = bp.getPointAtLength(bp.getTotalLength()); } catch (err) { pt = null; }
+    if (pt) { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', pt.x); e.setAttribute('cy', pt.y); e.setAttribute('r', '2.5'); e.setAttribute('class', 'end'); e.dataset.a = a; e.dataset.b = b; svg.append(e); }
+    if (live) add('flow', src.state === 'off_track' ? 'var(--k-off)' : 'var(--k-run)');
+  });
+  if (window.KZ.hot) window.kzHighlight(window.KZ.hot);
+};
+dash.draw('wires', {
+  mount: (el) => {
+    const ro = new ResizeObserver(() => requestAnimationFrame(() => dash.draw('wires')));
+    if (el.parentElement) ro.observe(el.parentElement);
+    return ro;
+  },
+  update: (el) => window.kzWires(el),
+  unmount: (el, ro) => { if (ro) ro.disconnect(); }
+});
+</script>
